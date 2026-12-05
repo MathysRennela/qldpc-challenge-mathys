@@ -83,3 +83,31 @@ matched depth before submission. Dominated codes are recorded as non-frontier
 results and not submitted as frontier codes. Duplicates of existing entries are
 dropped before a PR is opened, by checking the board for the same (n, k, d, w)
 first.
+
+## What the first runs showed (added 2026-12-05, same day)
+
+Written after the first sweeps, so the plan above is no longer all prediction. Distances here are upper
+bounds from witness searches; nothing in this section is a certified distance.
+
+- **Compositional pair sweep.** Three seeds of the frontier search over pullback, pushout and gluing staged
+  57 candidates. The gate marked all 57 board-advancing, but almost all are d = 2 in sparse, high-weight cells;
+  only a handful have d of 3 or 4. None of the d >= 3 points has a board entry with the same n, k and weight and
+  a lower d, so no d-only peer audit applies to them; a deeper re-measurement of each claim on fresh seeds is
+  still pending.
+- **Coset lifts with board protographs.** 40 classes were gated; every one passed at d = 2 and none was
+  board-advancing. Only 12 board protograph patterns fit the column limit of the first run, and about 90 percent of
+  sampled lifts were disconnected.
+- **Check-addition search (the SAT-style item).** A counterexample-guided variant that adds light logicals as
+  checks, first with a greedy hitting set and then with an exact one, staged nothing in three runs. We
+  stopped it as unfruitful. No SAT solver was installed, so a real SAT formulation has not been tried.
+- **Surrogate ranking.** A ridge model on cheap structural features ranks held-out board codes by d with
+  Spearman 0.95, but that comes from size and k. Used to rank hypergraph-product offspring before the
+  distance screen it was worse than chance: 1.3 percent of the top 30 percent by predicted d survived the
+  board-dominance screen against 4.3 percent of the rest, and the rank correlation among survivors was
+  -0.08. High predicted distance points at cells the board already dominates. Do not use it to pre-rank.
+- **Pool and crossover.** Hypergraph products of check matrices from pairs of small board codes produced 22
+  screen survivors, 18 staged; none has been through the gate yet.
+
+Still open: the matched-budget comparison of greedy and frontier search, the gate pass over everything
+staged, and the group-algebra neighbourhood search around the best bivariate-bicycle codes, whose screened
+distances at low trial counts are too loose to trust before the gate.
