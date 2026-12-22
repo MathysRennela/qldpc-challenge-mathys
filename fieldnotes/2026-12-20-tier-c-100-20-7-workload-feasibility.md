@@ -145,3 +145,7 @@ for name, T, D in [("heisenberg-10q", 17202, 3414), ("hubbard-2x2", 12718, 12382
 The T-counts and T-depths come from synthesis-challenge's own verifier,
 [`synth.py verify <id> --json`](https://github.com/unitaryfoundation/synthesis-challenge/blob/2cfbabe/cli/synth.py)
 at commit `2cfbabe`, fields `receipt.resources.t_count` and `.t_depth`.
+
+## Correction, 2026-12-22: the surface-code side
+
+The surface-code rate quoted here, 4.15 × 10⁻² per round for 20 patches of d = 5, came from a circuit with a slow X-then-Z schedule. With the usual interleaved schedule the array fails at 6.0 × 10⁻³ per round, so it is better than the code at the benchmarked point, not worse. The conclusion stands: that rate is still more than four orders of magnitude above what either workload needs, so neither side can run them at p = 0.002.
