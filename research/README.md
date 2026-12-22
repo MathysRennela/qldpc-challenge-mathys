@@ -80,7 +80,7 @@ nothing; **audit** re-prices or triages what already exists.
 | `circuit_backfill.py` | canonical | the same circuit path over board entries that have no circuit tier (issue #1026) |
 | `gate_backfill.py` | canonical | compute and verify the `H` / `S` / `CX` transversal-gate claims of a CSS entry with an explicit symplectic logical basis, preserving existing claims and credit (issue #11082) |
 | `ler_priority.py` | audit | the logical-error-rate backfill queue: circuit-bearing entries without `circuit.ler`, shallowest schedule first by TICK layers per round, with the `verify/ler_measure.py` command per entry (issue #6834) |
-| `circuit_seed.py` | rebuild | the circuit-tier seed artifact for a rotated-surface-code entry (RFC 0001 Phase A) |
+| `circuit_seed.py` | rebuild | the circuit-tier seed artifact for a rotated-surface-code entry (RFC 0001 Phase A), interleaved by default |
 
 ## Easily confused
 
