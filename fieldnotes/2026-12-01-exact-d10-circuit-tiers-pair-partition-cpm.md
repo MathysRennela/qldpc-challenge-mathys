@@ -63,3 +63,15 @@ At $p = 0.002$ under the canonical recipe with the reference decoder `bposd-cs-1
 | $[\![176,48,10]\!]$, 1 flag per check | 440 | $P = 0.64$ (58 of 90) | $P = 0.63$ (63 of 100) | $9.7 \times 10^{-2}$ on 2352 | $3.6 \times 10^{-2}$ on 4656 |
 
 An exact $d_{\text{circ}}$ does not settle the measured rate. The unflagged weight-6 schedule is 4.7 times below the $d = 7$ array on 7.5 times fewer qubits. The flagged weight-8 schedules land at the $d = 5$ array ($[\![184,50,10]\!]$) or past it ($[\![176,48,10]\!]$, whose block error $P$ after 10 rounds exceeds 1/2 on both bases, with 95% intervals of 0.54 to 0.74 and 0.53 to 0.72, where the per-round conversion stops applying). They have 5 to 9 times as many weight-10 logicals per sector as $[\![196,28,10]\!]$, and the decoder must also use the flag detectors. Which of the two dominates was not tested.
+
+## Correction, 2026-12-22: the surface-code rates
+
+The patch rates above came from circuits for `codes/25-1-5.json` and `codes/49-1-7.json` that extracted X and then Z checks, 12 layers per round. Those circuits now use the usual interleaved schedule, 6 layers per round. At $p = 0.002$ a $d = 5$ patch fails at $3.0 \times 10^{-4}$ per round (`bposd-cs-10`) instead of $2.1 \times 10^{-3}$, and a $d = 7$ patch at $1.1 \times 10^{-4}$ (matching) instead of $7.6 \times 10^{-4}$. Nothing else in this note changes.
+
+| Code | Worse basis | $k$ patches at $d = 5$ | $k$ patches at $d = 7$ |
+|---|---|---|---|
+| $[\![196,28,10]\!]$ | $4.5 \times 10^{-3}$ | $8.4 \times 10^{-3}$ | $3.2 \times 10^{-3}$ |
+| $[\![184,50,10]\!]$ | $1.2 \times 10^{-1}$ | $1.5 \times 10^{-2}$ | $5.7 \times 10^{-3}$ |
+| $[\![176,48,10]\!]$ | $P = 0.64$ | $1.4 \times 10^{-2}$ | $5.4 \times 10^{-3}$ |
+
+$[\![196,28,10]\!]$ still beats the $d = 5$ array, on 3.8 times fewer qubits, but no longer the $d = 7$ array: its 13 failures in 300 shots put it at or slightly above that rate, on 7.5 times fewer qubits. The two weight-8 codes are well above both arrays, not level with the $d = 5$ one.

@@ -213,14 +213,14 @@
    }
   },
   "logical_error_rate": {
-   "target": 0.061623,
+   "target": 0.019562,
    "candidate": 0.019562,
-   "baseline": 0.061623,
+   "baseline": 0.009046,
    "per": "round",
    "shots": 1500
   },
   "status": "documented",
-  "method": "Candidate: the committed circuits/150-30-8/ memory circuits at p=0.002, sampled with stim 1.16 and decoded with the reference decoder; the rate is the worse basis, block error over all 30 logical qubits per round. Baseline: 30 independent rotated d=5 patches, per-patch rate 2.118e-03 per round taken from the measured points of codes/25-1-5.json (worse basis, same recipe and decoder), combined as 1-(1-r)^30. BP+OSD is weaker than matching on surface codes, which favors the candidate; the note compares d=7 patches as well.",
+  "method": "Candidate: the committed circuits/150-30-8/ memory circuits at p=0.002, sampled with stim 1.16 and decoded with the reference decoder; the rate is the worse basis, block error over all 30 logical qubits per round. Baseline: 30 independent rotated d=5 patches, per-patch rate 3.029e-04 per round taken from the measured points of codes/25-1-5.json (worse basis, same recipe and decoder, interleaved schedule of 6 layers per round), combined as 1-(1-r)^30. Target: the candidate's own rate. d=5 is the smallest patch distance that meets it; 30 patches of d=4 (930 qubits) fail at 3.244e-02. At this target the candidate needs fewer qubits, but its rate is higher than the d=5 array's. Corrected on 2026-12-22: the first version used a per-patch rate of 2.118e-03, measured on a circuit that extracted X and Z checks one after the other.",
   "date": "2026-12-01"
  },
  "locality": {
