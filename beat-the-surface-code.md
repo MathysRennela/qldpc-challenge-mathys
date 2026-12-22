@@ -37,6 +37,12 @@ latency are independent competitive metrics. No weighted aggregate score is used
 For k values without a single-code baseline, the baseline is k independent rotated
 surface-code patches at the target distance, with total n = k * d^2.
 
+Compare rates only against a patch circuit that interleaves X and Z extraction,
+6 layers per round, as `research/circuit_seed.py` builds by default. The first
+`25-1-5` and `49-1-7` circuits extracted X and then Z, 12 layers per round. That
+raised their per-round error rate at p = 0.002 by about 7 and 10 times, so rates
+taken from them overstate a candidate's advantage.
+
 ## Initial campaigns
 
 - `research/campaigns/beat-surface-k10-w4-2d/`
